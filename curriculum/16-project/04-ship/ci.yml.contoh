@@ -1,0 +1,57 @@
+# Contoh workflow GitHub Actions untuk Linkpendek (tahap 04-ship).
+# File ini TIDAK dijalankan oleh test; salin ke .github/workflows/ci.yml di repo proyekmu.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod   # versi Go mengikuti go.mod, bukan ditulis dua kali
+
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+
+      - name: Vet
+        run: go vet ./...
+
+      # -race di Linux butuh cgo (CGO_ENABLED=1 + gcc). Runner ubuntu sudah punya gcc.
+      # Binary production tetap dibangun dengan CGO_ENABLED=0 di job build.
+      - name: Test (race)
+        run: go test -race -count=1 -timeout 5m ./...
+
+      - name: Vulnerability check
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build binary statis
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o linkpendek ./cmd/linkpendek
+          go version -m linkpendek | head -20
+
+      - name: Build image (hanya untuk tag rilis)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: docker build --build-arg VERSION="${GITHUB_REF_NAME}" -t linkpendek:"${GITHUB_REF_NAME}" .

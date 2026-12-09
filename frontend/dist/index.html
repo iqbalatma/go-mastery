@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Mastery</title>
+  <link rel="stylesheet" href="vendor/cm/codemirror.css">
+  <link rel="stylesheet" href="vendor/cm/material-darker.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <header class="brand" style="--wails-draggable:drag">
+      <div class="logo">Go<span>Mastery</span></div>
+      <div class="overall">
+        <div class="bar"><div id="overall-fill"></div></div>
+        <span id="overall-text">0%</span>
+      </div>
+    </header>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main id="main">
+    <header class="topbar" style="--wails-draggable:drag">
+      <div>
+        <div id="crumb" class="crumb"></div>
+        <h1 id="title">Memuat…</h1>
+      </div>
+      <div class="tabs" role="tablist">
+        <button data-tab="materi" role="tab">📖 Materi</button>
+        <button data-tab="latihan" role="tab">🧪 Latihan</button>
+        <button data-tab="interview" role="tab">🎯 Interview</button>
+      </div>
+    </header>
+
+    <div id="content">
+      <section id="scroller">
+        <article id="doc" class="prose"></article>
+        <footer id="doc-footer" hidden>
+          <button id="mark"></button>
+          <button id="next" class="primary"></button>
+        </footer>
+      </section>
+
+      <section id="workbench" hidden>
+        <div class="toolbar">
+          <span class="file">soal.go</span>
+          <span id="save-state"></span>
+          <span class="spacer"></span>
+          <button id="external" title="Buka di GoLand / VS Code">Editor eksternal</button>
+          <button id="save" title="⌘S — simpan & gofmt">Simpan</button>
+          <button id="run" class="primary" title="⌘Enter — simpan lalu go test -race">▶ Jalankan Test</button>
+        </div>
+        <div id="editor"></div>
+        <div id="results" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="vendor/cm/codemirror.js"></script>
+  <script src="vendor/cm/go.js"></script>
+  <script src="vendor/cm/matchbrackets.js"></script>
+  <script src="vendor/cm/closebrackets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

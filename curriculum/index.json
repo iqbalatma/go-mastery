@@ -1,0 +1,181 @@
+{
+  "modules": [
+    {
+      "id": "01-internals",
+      "title": "Internals Bahasa",
+      "desc": "Apa yang sebenarnya terjadi di memori: slice, map, string, pointer, struct.",
+      "topics": [
+        { "id": "01-slice", "title": "Slice: Header, Backing Array & append" },
+        { "id": "02-map", "title": "Map: Hash Table, Iterasi & Concurrency" },
+        { "id": "03-string", "title": "String, Byte & Rune: UTF-8 dari Dalam" },
+        { "id": "04-pointer", "title": "Value vs Pointer, Stack vs Heap & Escape Analysis" },
+        { "id": "05-struct", "title": "Struct: Zero Value, Layout Memori & Embedding" }
+      ]
+    },
+    {
+      "id": "02-types",
+      "title": "Interface & Type System",
+      "desc": "Interface internals, nil interface, embedding, generics.",
+      "topics": [
+        { "id": "01-interface", "title": "Interface dari Dalam: itab, Dynamic Dispatch & nil Interface" },
+        { "id": "02-design", "title": "Desain Interface: Kecil, di Sisi Konsumen" },
+        { "id": "03-generics", "title": "Generics: Constraint, Type Set & Kapan Tidak Memakainya" },
+        { "id": "04-iterators", "title": "Iterator: range-over-func, iter.Seq & Pull" }
+      ]
+    },
+    {
+      "id": "03-errors",
+      "title": "Error Handling Serius",
+      "desc": "Error sebagai value, wrapping, desain error di aplikasi web.",
+      "topics": [
+        { "id": "01-wrapping", "title": "Wrapping, errors.Is/As & errors.Join" },
+        { "id": "02-design", "title": "Sentinel vs Custom Type vs Opaque Error" },
+        { "id": "03-panic", "title": "panic, recover & Batas Aplikasi" }
+      ]
+    },
+    {
+      "id": "04-concurrency",
+      "title": "Concurrency Mendalam",
+      "desc": "Scheduler, channel patterns, sync, race, goroutine leak.",
+      "topics": [
+        { "id": "01-scheduler", "title": "Goroutine & Scheduler G-M-P" },
+        { "id": "02-channels", "title": "Channel: Semantik, Buffer & select" },
+        { "id": "03-patterns", "title": "Pola: Pipeline, Fan-in/out, Worker Pool, Semaphore" },
+        { "id": "04-sync", "title": "sync: Mutex, RWMutex, Once, Cond, Pool & atomic" },
+        { "id": "05-errgroup", "title": "errgroup & Structured Concurrency" },
+        { "id": "06-leaks", "title": "Race Condition, Deadlock & Goroutine Leak" },
+        { "id": "07-memory-model", "title": "Go Memory Model & happens-before" }
+      ]
+    },
+    {
+      "id": "05-context",
+      "title": "Context",
+      "desc": "Cancellation, deadline, dan nilai per request yang benar.",
+      "topics": [
+        { "id": "01-cancel", "title": "Cancel Propagation & Context Tree" },
+        { "id": "02-deadline", "title": "Deadline, Timeout & AfterFunc" },
+        { "id": "03-values", "title": "context.Value: Kapan Boleh, Kapan Dosa" }
+      ]
+    },
+    {
+      "id": "06-http",
+      "title": "net/http dari Dalam",
+      "desc": "Bangun router, middleware, dan server yang siap production.",
+      "topics": [
+        { "id": "01-handler", "title": "Handler, ServeMux & Pattern Routing Go 1.22+" },
+        { "id": "02-middleware", "title": "Middleware Chain & ResponseWriter Wrapping" },
+        { "id": "03-server", "title": "http.Server: Timeout, Graceful Shutdown & Limit" },
+        { "id": "04-client", "title": "http.Client: Transport, Connection Pool & Timeout" },
+        { "id": "05-streaming", "title": "Streaming & Server-Sent Events" },
+        { "id": "06-httptest", "title": "Testing Handler dengan httptest" }
+      ]
+    },
+    {
+      "id": "07-io",
+      "title": "I/O & Encoding",
+      "desc": "Komposisi Reader/Writer, buffering, JSON tingkat lanjut.",
+      "topics": [
+        { "id": "01-reader-writer", "title": "io.Reader & io.Writer: Komposisi" },
+        { "id": "02-buffering", "title": "bufio, Buffer Pooling & Backpressure" },
+        { "id": "03-json", "title": "JSON: Streaming, Custom Marshal & Jebakan" }
+      ]
+    },
+    {
+      "id": "08-database",
+      "title": "Database Tingkat Lanjut",
+      "desc": "database/sql dari dalam, transaksi, dan testing.",
+      "topics": [
+        { "id": "01-pool", "title": "Connection Pool & Tuning" },
+        { "id": "02-tx", "title": "Transaction Pattern & Isolation Level" },
+        { "id": "03-null-scan", "title": "NULL, Scanner/Valuer & Tipe Kustom" },
+        { "id": "04-testing", "title": "Testing dengan Database Asli" }
+      ]
+    },
+    {
+      "id": "09-testing",
+      "title": "Testing Advanced",
+      "desc": "Table-driven, fuzzing, benchmark, golden file, test double.",
+      "topics": [
+        { "id": "01-table", "title": "Table-Driven Test & Subtest Paralel" },
+        { "id": "02-fuzz", "title": "Fuzzing" },
+        { "id": "03-bench", "title": "Benchmark yang Benar (b.Loop)" },
+        { "id": "04-doubles", "title": "Test Double Tanpa Library Mock" },
+        { "id": "05-synctest", "title": "Menguji Kode Concurrent & Waktu (testing/synctest)" }
+      ]
+    },
+    {
+      "id": "10-performance",
+      "title": "Performa & Profiling",
+      "desc": "pprof, alokasi, GC, dan cara membaca angka.",
+      "topics": [
+        { "id": "01-pprof", "title": "pprof: CPU, Heap, Goroutine & Block Profile" },
+        { "id": "02-alloc", "title": "Mengurangi Alokasi" },
+        { "id": "03-gc", "title": "Garbage Collector, GOGC & GOMEMLIMIT" },
+        { "id": "04-trace", "title": "Execution Tracer" }
+      ]
+    },
+    {
+      "id": "11-observability",
+      "title": "Observability",
+      "desc": "Logging terstruktur, metrics, dan tracing.",
+      "topics": [
+        { "id": "01-slog", "title": "log/slog: Structured Logging & Handler Kustom" },
+        { "id": "02-metrics", "title": "Metrics: Counter, Histogram & RED Method" },
+        { "id": "03-tracing", "title": "Distributed Tracing dengan OpenTelemetry" }
+      ]
+    },
+    {
+      "id": "12-security",
+      "title": "Security Web",
+      "desc": "Autentikasi, sesi, dan celah yang paling sering terjadi.",
+      "topics": [
+        { "id": "01-password", "title": "Password Hashing & Constant-Time Compare" },
+        { "id": "02-session-jwt", "title": "Session vs JWT: Trade-off & Implementasi" },
+        { "id": "03-owasp", "title": "SQL Injection, XSS, CSRF & SSRF di Go" },
+        { "id": "04-secrets", "title": "Secret, TLS & Konfigurasi Aman" }
+      ]
+    },
+    {
+      "id": "13-resilience",
+      "title": "Resilience",
+      "desc": "Bertahan saat dependency lambat atau gagal.",
+      "topics": [
+        { "id": "01-rate-limit", "title": "Rate Limiter: Token Bucket & Sliding Window" },
+        { "id": "02-retry", "title": "Retry, Backoff & Jitter" },
+        { "id": "03-circuit-breaker", "title": "Circuit Breaker & Bulkhead" },
+        { "id": "04-idempotency", "title": "Idempotency Key & Exactly-Once Semantik" }
+      ]
+    },
+    {
+      "id": "14-realtime",
+      "title": "WebSocket & Realtime",
+      "desc": "Koneksi persisten, broadcast, dan skalanya.",
+      "topics": [
+        { "id": "01-sse-vs-ws", "title": "SSE vs WebSocket vs Long Polling" },
+        { "id": "02-websocket", "title": "WebSocket: Handshake, Frame & Ping/Pong" },
+        { "id": "03-hub", "title": "Hub & Broadcast dengan Backpressure" }
+      ]
+    },
+    {
+      "id": "15-grpc",
+      "title": "gRPC & Protobuf",
+      "desc": "Komunikasi antar service yang bertipe.",
+      "topics": [
+        { "id": "01-protobuf", "title": "Protobuf: Encoding & Evolusi Schema" },
+        { "id": "02-grpc", "title": "gRPC: Unary, Streaming & Interceptor" },
+        { "id": "03-errors-deadline", "title": "Status Code, Deadline & Metadata" }
+      ]
+    },
+    {
+      "id": "16-project",
+      "title": "Proyek Akhir",
+      "desc": "Satu layanan web lengkap, dibangun bertahap dengan test di tiap tahap.",
+      "topics": [
+        { "id": "01-design", "title": "Desain & Struktur Proyek" },
+        { "id": "02-core", "title": "Domain, Storage & HTTP API" },
+        { "id": "03-hardening", "title": "Auth, Rate Limit, Observability" },
+        { "id": "04-ship", "title": "Graceful Shutdown, Docker & Deploy" }
+      ]
+    }
+  ]
+}

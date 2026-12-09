@@ -1,0 +1,4 @@
+build/
+progress.json
+frontend/wailsjs/
+.idea/

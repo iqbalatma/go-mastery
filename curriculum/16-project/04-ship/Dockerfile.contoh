@@ -1,0 +1,59 @@
+# syntax=docker/dockerfile:1
+#
+# Dockerfile contoh untuk Linkpendek (tahap 04-ship). File ini TIDAK dipakai oleh test;
+# salin ke root repo proyekmu sebagai "Dockerfile" lalu:
+#
+#   docker build --build-arg VERSION=$(git describe --tags --always) -t linkpendek .
+#   docker run --rm -p 8080:8080 -v linkpendek-data:/data \
+#     -e LINKPENDEK_BASE_URL=https://lnk.example \
+#     -e LINKPENDEK_SECRET=... linkpendek
+#
+# Asumsi struktur repo (lihat tahap 01-design): go.mod di root, main di ./cmd/linkpendek.
+
+# ---------- Tahap 1: build ----------
+FROM golang:1.26 AS build
+WORKDIR /src
+
+# Unduh dependency dulu, terpisah dari source, supaya layer ini ter-cache
+# selama go.mod/go.sum tidak berubah.
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
+
+COPY . .
+
+ARG VERSION=dev
+# CGO_ENABLED=0 → binary statis, tidak butuh libc di image akhir.
+# modernc.org/sqlite adalah SQLite yang ditranslasi ke Go murni, jadi tidak butuh cgo.
+# -trimpath  → path lokal mesin build tidak ikut tertanam di binary.
+# -s -w      → buang tabel simbol & DWARF (binary lebih kecil; stack trace tetap ada).
+# -X         → isi variabel main.version saat link.
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=linux \
+    go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" \
+      -o /out/linkpendek ./cmd/linkpendek
+
+# Siapkan folder data yang dimiliki user nonroot (uid 65532 di distroless).
+RUN mkdir -p /out/data && chown 65532:65532 /out/data
+
+# ---------- Tahap 2: runtime ----------
+# distroless/static: tanpa shell & package manager, tapi SUDAH berisi CA certificates,
+# tzdata, dan /etc/passwd dengan user "nonroot". Alternatif "scratch" lebih kecil lagi,
+# tapi kamu harus menyalin sendiri CA certs & tzdata dan menentukan USER numerik.
+FROM gcr.io/distroless/static-debian12:nonroot
+
+COPY --from=build /out/linkpendek /linkpendek
+COPY --from=build --chown=65532:65532 /out/data /data
+
+ENV LINKPENDEK_ADDR=:8080 \
+    LINKPENDEK_DB_PATH=/data/linkpendek.db \
+    LINKPENDEK_ADMIN_ADDR=127.0.0.1:6060
+
+USER nonroot:nonroot
+EXPOSE 8080
+VOLUME ["/data"]
+
+# Bentuk exec (array JSON), BUKAN "ENTRYPOINT /linkpendek": bentuk shell menjalankan
+# /bin/sh sebagai PID 1 yang tidak meneruskan SIGTERM ke aplikasi
+# (dan distroless memang tidak punya /bin/sh).
+ENTRYPOINT ["/linkpendek"]
